@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - Techora</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="shop.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <span class="logo-icon">T</span>
+            <span class="logo-text">Techora</span>
+        </a>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html" class="nav-item">Home</a></li>
+            <li><a href="shop.html" class="nav-item">Shop</a></li>
+            <li><a href="shop.html?cat=Watches" class="nav-item">Watches</a></li>
+            <li><a href="shop.html?cat=Audio" class="nav-item">Audio</a></li>
+            <li><a href="#" class="nav-item">Checkout</a></li>
+        </ul>
+
+        <div class="nav-actions">
+            <div class="search-box" id="searchBox">
+                <input type="text" class="search-input" id="navSearchInput" placeholder="Search...">
+                <button type="button" class="icon-btn" id="searchBtn" aria-label="Search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </div>
+
+            <button type="button" class="icon-btn" id="cartBtn" aria-label="Shopping Bag">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span class="cart-badge" id="cartCount">0</span>
+            </button>
+
+            <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-label="Toggle Menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <header class="shop-hero">
+        <div class="shop-hero-overlay"></div>
+        <h1 class="shop-hero-title">Shop</h1>
+    </header>
+
+    <section class="shop-toolbar">
+        <h2 class="shop-heading">Give all you need</h2>
+        <div class="shop-search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="productSearch" placeholder="Search products..." aria-label="Search products">
+        </div>
+    </section>
+
+    <main class="shop-main">
+        <aside class="sidebar">
+            <div class="sidebar-block">
+                <h3 class="sidebar-title">Category</h3>
+                <ul class="category-list" id="categoryList">
+                    <li>
+                        <button type="button" class="category-btn" data-category="All">
+                            <span class="cat-label">All products</span>
+                            <span class="cat-count-badge" data-count="All">14</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button type="button" class="category-btn" data-category="Watches">
+                            <span class="cat-label">Watches</span>
+                            <span class="cat-count-badge" data-count="Watches">5</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button type="button" class="category-btn" data-category="Audio">
+                            <span class="cat-label">Audio</span>
+                            <span class="cat-count-badge" data-count="Audio">3</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button type="button" class="category-btn" data-category="Phones">
+                            <span class="cat-label">Phones</span>
+                            <span class="cat-count-badge" data-count="Phones">2</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button type="button" class="category-btn" data-category="Cameras">
+                            <span class="cat-label">Cameras</span>
+                            <span class="cat-count-badge" data-count="Cameras">2</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button type="button" class="category-btn" data-category="Accessories">
+                            <span class="cat-label">Accessories</span>
+                            <span class="cat-count-badge" data-count="Accessories">2</span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="sidebar-block price-block">
+                <div class="price-header">
+                    <span class="price-label">Max price</span>
+                </div>
+                <div class="price-values">
+                    <span>$0</span>
+                    <span id="maxPriceValue">$900</span>
+                </div>
+                <input type="range" id="priceRange" class="price-slider" min="0" max="900" value="900" step="10">
+            </div>
+        </aside>
+
+        <section class="products-area">
+            <div class="products-top-bar">
+                <p class="showing-text" id="showingText">Showing products</p>
+                <div class="sort-box">
+                    <label for="sortSelect" class="sort-label">Sort:</label>
+                    <select id="sortSelect" class="sort-select">
+                        <option value="featured">Featured</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="rating">Top Rated</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="products-grid" id="productsGrid"></div>
+        </section>
+    </main>
+
+    <script src="shop.js"></script>
+</body>
+</html>

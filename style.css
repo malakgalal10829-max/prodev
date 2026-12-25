@@ -1,0 +1,1894 @@
+/* إعدادات عامة للصفحة */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: #ffffff;
+}
+
+/* تنسيق الـ Navbar الأساسي */
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 40px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #f0f0f0;
+    position: relative;
+}
+
+/* تنسيق اللوجو */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #000000;
+}
+
+/* المربع الأسود بحرف T مع حركة الدوران عند الـ Hover */
+.logo-icon {
+    background-color: #0a0a0a;
+    color: #ffffff;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 18px;
+    transition: transform 0.3s ease;
+}
+
+/* لما تعملي Hover على المربع الأسود نفسه بس يميل بزاوية */
+.logo-icon:hover {
+    transform: rotate(-12deg) scale(1.05);
+}
+
+.logo-text {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+/* تنسيق الروابط في شاشة اللابتوب */
+.nav-links {
+    display: flex;
+    list-style: none;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-item {
+    text-decoration: none;
+    color: #555555;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 10px 20px;
+    border-radius: 999px; /* بيعمل شكل بيضاوي زي الصورة */
+    transition: all 0.25s ease;
+}
+
+/* تأثير الـ Hover (خلفية رصاصي فاتح مع border-radius) */
+.nav-item:hover {
+    background-color: #f3f3f3;
+    color: #000000;
+}
+
+/* الأيقونات اللي على اليمين */
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    color: #111111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    border-radius: 50%;
+    transition: background-color 0.2s ease;
+}
+
+.icon-btn:hover {
+    background-color: #f3f3f3;
+}
+
+/* تنسيق حقل البحث التفاعلي */
+.search-box {
+    display: flex;
+    align-items: center;
+    border-radius: 999px;
+    transition: all 0.3s ease;
+}
+
+.search-input {
+    width: 0;
+    opacity: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+/* لما نضغط على أيقونة البحث يتفتح الحقل */
+.search-box.active {
+    background-color: #f3f3f3;
+    padding: 2px 4px 2px 12px;
+}
+
+.search-box.active .search-input {
+    width: 150px;
+    opacity: 1;
+    padding-right: 8px;
+}
+
+/* إخفاء زر الـ 3 شروط في شاشة اللابتوب */
+.menu-toggle {
+    display: none;
+}
+
+/* ====== Responsive: شاشات التابلت والموبايل ====== */
+@media (max-width: 900px) {
+    .navbar {
+        padding: 15px 20px;
+    }
+
+    /* إظهار أيقونة الـ 3 شروط */
+    .menu-toggle {
+        display: flex;
+    }
+
+    /* إخفاء الروابط وتحويلها لقائمة رأسية تظهر عند الضغط */
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: #ffffff;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 15px 20px;
+        gap: 8px;
+        border-bottom: 1px solid #eeeeee;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+        z-index: 100;
+    }
+
+    /* الكلاس اللي الجافاسكريبت بيضيفه لما نضغط على الـ 3 شروط */
+    .nav-links.show {
+        display: flex;
+    }
+
+    .nav-item {
+        display: block;
+        text-align: center;
+        border-radius: 12px;
+    }
+
+    .search-box.active .search-input {
+        width: 110px;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* إعدادات عامة */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: #ffffff;
+}
+
+/* حاوية خارجية عشان يظهر الشكل بحدود دائرية في نص الشاشة زي الصورة */
+.hero-wrapper {
+    padding: 30px 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.hero-container {
+    width: 100%;
+    max-width: 1150px;
+    background-color: #f6f6f6;
+    border-radius: 28px;
+    padding: 60px 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    overflow: hidden;
+}
+
+/* ====== الجزء الشمال (النصوص) ====== */
+.hero-content {
+    flex: 1;
+    max-width: 500px;
+}
+
+.hero-tag {
+    display: inline-block;
+    color: #e85a3a;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+}
+
+.hero-title {
+    font-size: 52px;
+    font-weight: 800;
+    line-height: 1.1;
+    color: #111111;
+    margin-bottom: 20px;
+    letter-spacing: -1px;
+}
+
+.hero-title .highlight {
+    color: #e85a3a;
+}
+
+.hero-desc {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #666666;
+    margin-bottom: 32px;
+}
+
+/* الأزرار */
+.hero-buttons {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 45px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 14px 28px;
+    border-radius: 999px;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+/* الزر الأسود */
+.btn-dark {
+    background-color: #111111;
+    color: #ffffff;
+}
+
+.btn-dark:hover {
+    border-color: #ffffff;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* الزر الأبيض */
+.btn-light {
+    background-color: #ffffff;
+    color: #111111;
+}
+
+.btn-light:hover {
+    border-color: #111111;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* الإحصائيات */
+.hero-stats {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.stat-item h3 {
+    font-size: 24px;
+    font-weight: 800;
+    color: #111111;
+    margin-bottom: 4px;
+}
+
+.stat-item p {
+    font-size: 13px;
+    color: #777777;
+}
+
+/* ====== الجزء اليمين (الصورة والدايرة والبادجات) ====== */
+.hero-visual {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    min-height: 400px;
+}
+
+/* الدايرة اللي ورا الـ div */
+.bg-circle {
+    position: absolute;
+    width: 390px;
+    height: 390px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #eaeaea 0%, #f1f1f1 70%, transparent 100%);
+    z-index: 1;
+}
+
+/* الـ div الكبير اللي فيه الصورة */
+.image-card {
+    position: relative;
+    z-index: 2;
+    width: 340px;
+    height: 360px;
+    background-color: #ffffff;
+    border-radius: 36px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.06);
+    transform: rotate(3deg);
+    transition: transform 0.4s ease;
+    cursor: pointer;
+}
+
+.image-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 24px;
+}
+
+/* لما تعملي hover على الـ div يتحرك بزاوية */
+.image-card:hover {
+    transform: rotate(-4deg) scale(1.03);
+}
+
+/* البادجات (الأزرار) المتحركة فوق الصورة */
+.floating-badge {
+    position: absolute;
+    z-index: 3;
+    background-color: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* بادج العرض */
+.badge-offer {
+    top: 35px;
+    left: 10px;
+    padding: 12px 18px;
+    display: flex;
+    flex-direction: column;
+    animation: floatUpDown 3s ease-in-out infinite;
+}
+
+.offer-small {
+    font-size: 11px;
+    color: #666666;
+    font-weight: 500;
+}
+
+.offer-big {
+    font-size: 18px;
+    color: #e85a3a;
+    font-weight: 800;
+}
+
+/* بادج التقييم */
+.badge-rating {
+    bottom: 45px;
+    right: 0;
+    padding: 12px 18px;
+    animation: floatUpDownReverse 3.5s ease-in-out infinite;
+}
+
+.stars {
+    color: #f59e0b;
+    font-size: 14px;
+    letter-spacing: 2px;
+    margin-bottom: 2px;
+}
+
+.rating-text {
+    font-size: 12px;
+    color: #555555;
+    font-weight: 500;
+}
+
+/* أنيميشن الحركة المستمرة للبادجات */
+@keyframes floatUpDown {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes floatUpDownReverse {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(10px);
+    }
+}
+
+/* ====== Responsive: شاشات التابلت والموبايل ====== */
+@media (max-width: 992px) {
+    .hero-container {
+        flex-direction: column;
+        text-align: center;
+        padding: 45px 25px;
+        gap: 60px;
+    }
+
+    .hero-content {
+        max-width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .hero-title {
+        font-size: 38px;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-stats {
+        justify-content: center;
+        gap: 25px;
+    }
+
+    .hero-visual {
+        width: 100%;
+        min-height: 360px;
+    }
+
+    .bg-circle {
+        width: 310px;
+        height: 310px;
+    }
+
+    .image-card {
+        width: 280px;
+        height: 300px;
+    }
+
+    .badge-offer {
+        top: 10px;
+        left: 10px;
+    }
+
+    .badge-rating {
+        bottom: 10px;
+        right: 10px;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* إعدادات عامة */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: #ffffff;
+}
+
+/* حاوية القسم */
+.promo-section {
+    padding: 30px 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.promo-container {
+    width: 100%;
+    max-width: 1150px;
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+/* الكارت الكبير (Flexbox) */
+.promo-card {
+    flex: 1;
+    border-radius: 24px;
+    padding: 36px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    overflow: hidden;
+}
+
+/* الكارت الفاتح */
+.promo-light {
+    background-color: #f4f4f5;
+    color: #111111;
+}
+
+.promo-light .promo-tag {
+    color: #e85a3a;
+}
+
+.promo-light .promo-desc {
+    color: #666666;
+}
+
+/* الكارت الأسود */
+.promo-dark {
+    background-color: #111111;
+    color: #ffffff;
+}
+
+.promo-dark .promo-tag {
+    color: #ff6b4a;
+}
+
+.promo-dark .promo-desc {
+    color: #b5b5b5;
+}
+
+/* النصوص داخل الكارت */
+.promo-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.promo-tag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    margin-bottom: 12px;
+}
+
+.promo-title {
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+}
+
+.promo-desc {
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 24px;
+    max-width: 240px;
+}
+
+/* الأزرار وحركة الـ Hover */
+.promo-btn {
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 11px 22px;
+    border-radius: 999px;
+    border: 2px solid transparent;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    display: inline-block;
+}
+
+/* الزر الأسود */
+.btn-dark {
+    background-color: #111111;
+    color: #ffffff;
+}
+
+.btn-dark:hover {
+    transform: translateY(-3px);
+    border-color: #666666;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+}
+
+/* الزر الأبيض */
+.btn-light {
+    background-color: #ffffff;
+    color: #111111;
+}
+
+.btn-light:hover {
+    transform: translateY(-3px);
+    border-color: #d4d4d8;
+    box-shadow: 0 8px 18px rgba(255, 255, 255, 0.15);
+}
+
+/* الـ div الصغير اللي جواه الصورة */
+.promo-img-box {
+    width: 190px;
+    height: 190px;
+    flex-shrink: 0;
+    border-radius: 24px;
+    overflow: hidden;
+    background-color: #e5e7eb;
+    transform: rotate(3deg);
+    transition: transform 0.35s ease;
+    cursor: pointer;
+}
+
+.promo-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* حركة الـ div الصغير عند الـ Hover */
+.promo-img-box:hover {
+    transform: rotate(-6deg) scale(1.04);
+}
+
+/* ====== Responsive: التابلت والموبايل ====== */
+@media (max-width: 900px) {
+    .promo-container {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .promo-card {
+        padding: 28px 24px;
+    }
+
+    .promo-title {
+        font-size: 24px;
+    }
+
+    .promo-img-box {
+        width: 155px;
+        height: 155px;
+    }
+}
+
+@media (max-width: 560px) {
+    .promo-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 22px;
+    }
+
+    .promo-img-box {
+        width: 100%;
+        height: 200px;
+        transform: rotate(0deg);
+    }
+
+    .promo-img-box:hover {
+        transform: rotate(-3deg) scale(1.02);
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+/* إعدادات عامة */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: #ffffff;
+    color: #111111;
+}
+
+/* القسم الرئيسي */
+.categories-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 24px;
+}
+
+/* العنوان والوصف */
+.categories-header {
+    text-align: center;
+    margin-bottom: 44px;
+}
+
+.categories-title {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.6px;
+    color: #111111;
+    margin-bottom: 8px;
+}
+
+.categories-subtitle {
+    font-size: 14px;
+    color: #777777;
+}
+
+/* صف العناصر في شاشة اللابتوب (Flexbox) */
+.categories-list {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 36px;
+}
+
+/* كل عنصر */
+.category-card {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 170px;
+}
+
+/* الـ div الدائري اللي جواه الصورة + الخط الخفيف حوليه */
+.category-circle {
+    width: 164px;
+    height: 164px;
+    border-radius: 50%;
+    padding: 6px; /* مسافة بين الخط الدائري الخارجي والصورة */
+    border: 1.5px solid #e5e7eb; /* الخط الدائري الخفيف */
+    overflow: hidden;
+    margin-bottom: 14px;
+    transition: border-color 0.25s ease;
+}
+
+/* لما نعمل hover على الـ div الدائري: الخط الخفيف بيتشال */
+.category-card:hover .category-circle {
+    border-color: transparent;
+}
+
+/* الصورة جوه الـ div الدائري: حادة ومش منغوشة عند الحركة */
+.category-circle img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transform: translateZ(0) scale(1);
+    will-change: transform;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* حركة الصورة جوه الـ div عند الـ hover */
+.category-card:hover .category-circle img {
+    transform: translateZ(0) scale(1.08);
+}
+
+.category-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: #111111;
+    margin-bottom: 4px;
+}
+
+.category-count {
+    font-size: 12px;
+    color: #888888;
+}
+
+/* ====== Responsive: شاشات التابلت والموبايل ====== */
+/* 3 جنب بعض والـ 2 الباقيين تحتهم راسي في المنتصف باستخدام Flexbox */
+@media (max-width: 900px) {
+    .categories-list {
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+    }
+
+    /* الصف الأول: أول 3 عناصر جنب بعض */
+    .categories-list::before {
+        content: "";
+        display: none;
+    }
+
+    /* نجمع أول 3 في صف والـ 2 اللي بعدهم تحتهم راسي */
+    .categories-list {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /* نعمل صف أفقي لأول 3 عناصر وصف رأسي للعنصرين الرابع والخامس */
+    .category-card {
+        width: auto;
+    }
+
+    .category-circle {
+        width: 110px;
+        height: 110px;
+        padding: 4px;
+    }
+
+    .category-name {
+        font-size: 13px;
+    }
+
+    .category-count {
+        font-size: 11px;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* إعدادات عامة */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: #ffffff;
+    color: #111111;
+}
+
+/* حاوية القسم */
+.collection-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 50px 24px;
+}
+
+/* الهيدر العلوي */
+.collection-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.collection-title {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.6px;
+    color: #111111;
+    margin-bottom: 6px;
+}
+
+.collection-subtitle {
+    font-size: 14px;
+    color: #777777;
+}
+
+.view-all-btn {
+    text-decoration: none;
+    color: #111111;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 18px;
+    border: 1px solid #e5e7eb;
+    border-radius: 999px;
+    background-color: #ffffff;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.view-all-btn:hover {
+    background-color: #f4f4f5;
+    transform: translateY(-2px);
+}
+
+/* صف الكروت (Flexbox - 4 في صف على اللابتوب) */
+.products-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+/* كل كارت */
+.product-card {
+    flex: 1 1 calc(25% - 15px);
+    min-width: 220px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* الـ div الخاص بالصورة */
+.product-img-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 20px;
+    overflow: hidden;
+    background-color: #f4f4f5;
+    margin-bottom: 14px;
+    cursor: pointer;
+}
+
+.product-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transform: translateZ(0) scale(1);
+    will-change: transform;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* حركة خفيفة ومضبوطة للصورة عند الـ hover على الـ div */
+.product-img-box:hover img {
+    transform: translateZ(0) scale(1.06);
+}
+
+/* البادجات داخل div الصورة */
+.badge {
+    position: absolute;
+    top: 12px;
+    z-index: 2;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 999px;
+}
+
+.badge-new {
+    left: 12px;
+    background-color: #ef4444;
+    color: #ffffff;
+}
+
+.badge-hot {
+    left: 12px;
+    background-color: #f97316;
+    color: #ffffff;
+}
+
+.badge-cat {
+    right: 12px;
+    background-color: rgba(255, 255, 255, 0.92);
+    color: #111111;
+}
+
+/* بيانات المنتج */
+.product-info {
+    margin-bottom: 14px;
+}
+
+.product-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: #111111;
+    margin-bottom: 6px;
+}
+
+.product-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.product-rating {
+    font-size: 12px;
+    font-weight: 600;
+    color: #f59e0b;
+}
+
+.product-rating small {
+    color: #888888;
+    font-weight: 400;
+}
+
+.product-price {
+    font-size: 16px;
+    font-weight: 800;
+    color: #111111;
+}
+
+/* أزرار المنتج */
+.product-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+}
+
+.btn {
+    border: none;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 11px 16px;
+    border-radius: 999px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+/* الزر الأبيض */
+.btn-white {
+    flex: 1.3;
+    background-color: #ffffff;
+    color: #111111;
+    border: 1px solid #e5e7eb;
+}
+
+.btn-white:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+}
+
+/* الزر الأسود */
+.btn-black {
+    flex: 1;
+    background-color: #111111;
+    color: #ffffff;
+}
+
+.btn-black:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.24);
+}
+
+/* ====== Responsive: التابلت والموبايل (اتنين واتنين تحتيهم راسي) ====== */
+@media (max-width: 900px) {
+    .collection-title {
+        font-size: 26px;
+    }
+
+    .products-row {
+        gap: 24px 16px;
+    }
+
+    .product-card {
+        flex: 0 0 calc(50% - 8px);
+        min-width: 0;
+    }
+}
+
+@media (max-width: 520px) {
+    .collection-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .product-actions {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .btn {
+        width: 100%;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+/* إعدادات عامة */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: #ffffff;
+    color: #ffffff;
+}
+
+/* حاوية خارجية لتوسيط البانر */
+.sale-wrapper {
+    width: 100%;
+    padding: 30px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* الـ div الأساسي للبانر */
+.sale-banner {
+    width: 100%;
+    max-width: 1150px;
+    min-height: 360px;
+    border-radius: 28px;
+    padding: 52px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    position: relative;
+    overflow: hidden;
+    background-image:
+        linear-gradient(90deg, rgba(18, 18, 20, 0.86) 0%, rgba(18, 18, 20, 0.58) 52%, rgba(18, 18, 20, 0.28) 100%),
+        url("https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1400&q=85");
+    background-size: cover;
+    background-position: center;
+}
+
+/* محتوى النصوص والزر (Flexbox) */
+.sale-content {
+    position: relative;
+    z-index: 2;
+    max-width: 470px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.sale-tag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #f48c72;
+    margin-bottom: 12px;
+}
+
+.sale-title {
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.8px;
+    color: #ffffff;
+    margin-bottom: 14px;
+}
+
+.sale-desc {
+    font-size: 14px;
+    line-height: 1.55;
+    color: #d4d4d8;
+    margin-bottom: 24px;
+    max-width: 390px;
+}
+
+/* الزر البرتقالي وحركة الـ Hover */
+.sale-btn {
+    text-decoration: none;
+    background-color: #f25c37;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 12px 24px;
+    border-radius: 999px;
+    display: inline-block;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.sale-btn:hover {
+    background-color: #e24e29;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(242, 92, 55, 0.45);
+}
+
+/* ====== Responsive: تصغير حجم الـ div في التابلت والموبايل ====== */
+@media (max-width: 900px) {
+    .sale-wrapper {
+        padding: 20px 16px;
+    }
+
+    .sale-banner {
+        min-height: 290px;
+        border-radius: 22px;
+        padding: 36px 28px;
+    }
+
+    .sale-content {
+        max-width: 100%;
+    }
+
+    .sale-title {
+        font-size: 32px;
+    }
+
+    .sale-desc {
+        font-size: 13px;
+        margin-bottom: 20px;
+    }
+}
+
+@media (max-width: 560px) {
+    .sale-wrapper {
+        padding: 14px 12px;
+    }
+
+    .sale-banner {
+        min-height: 230px;
+        border-radius: 18px;
+        padding: 24px 20px;
+    }
+
+    .sale-tag {
+        font-size: 10px;
+        margin-bottom: 8px;
+    }
+
+    .sale-title {
+        font-size: 24px;
+        margin-bottom: 10px;
+    }
+
+    .sale-desc {
+        font-size: 12px;
+        line-height: 1.45;
+        margin-bottom: 16px;
+        max-width: 280px;
+    }
+
+    .sale-btn {
+        font-size: 12px;
+        padding: 10px 20px;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* إعدادات عامة */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: #ffffff;
+    color: #111111;
+}
+
+/* حاوية القسم */
+.features-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 50px 24px;
+}
+
+/* صف الكروت (Flexbox - 4 في صف على اللابتوب) */
+.features-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+/* كل div */
+.feature-card {
+    flex: 1 1 calc(25% - 15px);
+    min-width: 220px;
+    background-color: #ffffff;
+    border: 1px solid #eceef2;
+    border-radius: 20px;
+    padding: 26px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+/* حركة وظل كل div عند الـ hover */
+.feature-card:hover {
+    transform: translateY(-4px);
+    border-color: #e2e5ea;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* صندوق الأيقونة */
+.feature-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background-color: #f3f4f6;
+    color: #111111;
+    font-size: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+    cursor: pointer;
+    transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+/* الأيقونة الداكنة كما في الكارت الثاني */
+.feature-icon-dark {
+    background-color: #0b0b0c;
+    color: #ffffff;
+}
+
+/* حركة الأيقونة لوحدها عند عمل hover عليها فقط */
+.feature-icon:hover {
+    transform: rotate(-10deg) scale(1.1);
+}
+
+.feature-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #111111;
+    margin-bottom: 8px;
+    letter-spacing: -0.2px;
+}
+
+.feature-desc {
+    font-size: 13px;
+    line-height: 1.55;
+    color: #6b7280;
+}
+
+/* ====== Responsive: التابلت والموبايل (اتنين جنب بعض واتنين تحتيهم راسي) ====== */
+@media (max-width: 900px) {
+    .features-container {
+        gap: 16px;
+    }
+
+    .feature-card {
+        flex: 0 0 calc(50% - 8px);
+        min-width: 0;
+        padding: 22px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .features-section {
+        padding: 32px 14px;
+    }
+
+    .feature-card {
+        padding: 18px 16px;
+        border-radius: 16px;
+    }
+
+    .feature-icon {
+        width: 38px;
+        height: 38px;
+        font-size: 15px;
+        margin-bottom: 14px;
+    }
+
+    .feature-title {
+        font-size: 14px;
+    }
+
+    .feature-desc {
+        font-size: 12px;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+/* إعدادات عامة */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: #ffffff;
+    color: #111111;
+}
+
+/* حاوية القسم */
+.steps-section {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 55px 24px;
+}
+
+/* العنوان الرئيسي والوصف */
+.steps-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.steps-title {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.6px;
+    color: #111111;
+    margin-bottom: 8px;
+}
+
+.steps-subtitle {
+    font-size: 14px;
+    color: #777777;
+}
+
+/* صف الخطوات (Flexbox - 3 جنب بعض في اللابتوب) */
+.steps-container {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+/* كل div */
+.step-card {
+    flex: 1;
+    background-color: #f3f3f4;
+    border-radius: 20px;
+    padding: 32px 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+/* حركة وظل كل div عند الـ hover */
+.step-card:hover {
+    transform: translateY(-4px);
+    background-color: #f6f6f7;
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.08);
+}
+
+/* الرقم (01, 02, 03) */
+.step-number {
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1;
+    color: #c7c9ce;
+    margin-bottom: 24px;
+    cursor: pointer;
+    transition: color 0.25s ease, transform 0.25s ease;
+}
+
+/* تغيير لون الرقم لوحده للبرتقالي عند عمل hover عليه فقط */
+.step-number:hover {
+    color: #f25c37;
+    transform: translateY(-2px);
+}
+
+.step-heading {
+    font-size: 17px;
+    font-weight: 700;
+    color: #111111;
+    margin-bottom: 10px;
+    letter-spacing: -0.2px;
+}
+
+.step-desc {
+    font-size: 13px;
+    line-height: 1.55;
+    color: #777777;
+    max-width: 280px;
+}
+
+/* ====== Responsive: شاشات التابلت والموبايل (ينزلوا تحت بعض راسي) ====== */
+@media (max-width: 900px) {
+    .steps-container {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .step-card {
+        padding: 26px 22px;
+    }
+
+    .step-desc {
+        max-width: 100%;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* إعدادات عامة */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: #ffffff;
+    color: #ffffff;
+}
+
+/* حاوية خارجية */
+.newsletter-wrapper {
+    width: 100%;
+    padding: 36px 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* الـ div الأسود الكبير (Flexbox) */
+.newsletter-card {
+    width: 100%;
+    max-width: 1150px;
+    background-color: #0b0b0c;
+    border-radius: 26px;
+    padding: 50px 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+}
+
+/* النصوص على اليسار */
+.newsletter-text {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.newsletter-title {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.6px;
+    line-height: 1.2;
+    color: #ffffff;
+}
+
+.newsletter-desc {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #b3b3b8;
+    max-width: 310px;
+}
+
+/* الفورم على اليمين */
+.newsletter-form {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.input-pill {
+    background-color: #ffffff;
+    border-radius: 999px;
+    padding: 5px 5px 5px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 340px;
+}
+
+.email-input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 13px;
+    color: #111111;
+}
+
+.email-input::placeholder {
+    color: #71717a;
+}
+
+.send-btn {
+    background-color: #0b0b0c;
+    color: #ffffff;
+    border: none;
+    border-radius: 999px;
+    padding: 10px 22px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.send-btn:hover {
+    background-color: #222226;
+    transform: translateY(-1px);
+}
+
+/* ====== Responsive: تصغير حجم الـ div في التابلت والموبايل ====== */
+@media (max-width: 900px) {
+    .newsletter-wrapper {
+        padding: 24px 16px;
+    }
+
+    .newsletter-card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 32px 26px;
+        border-radius: 22px;
+        gap: 20px;
+    }
+
+    .newsletter-title {
+        font-size: 24px;
+    }
+
+    .newsletter-form {
+        width: 100%;
+    }
+
+    .input-pill {
+        width: 100%;
+        max-width: 360px;
+    }
+}
+
+@media (max-width: 520px) {
+    .newsletter-wrapper {
+        padding: 16px 12px;
+    }
+
+    .newsletter-card {
+        padding: 24px 18px;
+        border-radius: 18px;
+        gap: 16px;
+    }
+
+    .newsletter-title {
+        font-size: 20px;
+    }
+
+    .newsletter-desc {
+        font-size: 12px;
+    }
+
+    .input-pill {
+        max-width: 100%;
+        padding: 4px 4px 4px 14px;
+    }
+
+    .email-input {
+        font-size: 12px;
+    }
+
+    .send-btn {
+        padding: 8px 16px;
+        font-size: 11px;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+/* إعدادات عامة */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: #ffffff;
+    color: #111111;
+}
+
+/* الفوتر الأساسي */
+.footer {
+    width: 100%;
+    background-color: #f6f7f9;
+    padding: 56px 24px 28px;
+}
+
+.footer-container {
+    max-width: 1150px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+}
+
+/* الجزء العلوي (4 أجزاء جنب بعض في اللابتوب) */
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+    padding-bottom: 44px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.footer-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+/* توسيع عمود اللوجو قليلاً ليطابق التصميم */
+.footer-brand {
+    flex: 1.8;
+    max-width: 310px;
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #111111;
+    margin-bottom: 16px;
+}
+
+.footer-logo-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background-color: #0b0b0c;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.footer-logo-text {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+}
+
+.footer-desc {
+    font-size: 13px;
+    line-height: 1.65;
+    color: #6b7280;
+}
+
+/* عناوين الأعمدة */
+.footer-heading {
+    font-size: 14px;
+    font-weight: 700;
+    color: #111111;
+    margin-bottom: 16px;
+}
+
+/* الروابط */
+.footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-links a {
+    text-decoration: none;
+    font-size: 13px;
+    color: #6b7280;
+    transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+    color: #111111;
+}
+
+/* الشريط السفلي */
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding-top: 24px;
+    font-size: 12px;
+    color: #6b7280;
+}
+
+/* ====== Responsive: شاشات التابلت والموبايل (الأربعة أجزاء تحت بعض رأسي) ====== */
+@media (max-width: 900px) {
+    .footer {
+        padding: 44px 20px 24px;
+    }
+
+    .footer-top {
+        flex-direction: column;
+        gap: 32px;
+        padding-bottom: 32px;
+    }
+
+    .footer-brand {
+        max-width: 100%;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+}
